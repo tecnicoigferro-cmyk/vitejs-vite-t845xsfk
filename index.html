@@ -1,0 +1,695 @@
+!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pannelli Pantografati IG FERRO</title>
+    <!-- Caricamento di Tailwind CSS per uno stile moderno e responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fc;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .configurator-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 300px;
+            height: 100%;
+            background-color: #fff;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+            padding: 20px;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+        .content-area {
+            margin-left: 300px;
+        }
+        @media (max-width: 768px) {
+            .configurator-panel {
+                width: 100%;
+                height: auto;
+                position: relative;
+                box-shadow: none;
+            }
+            .content-area {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Pannello di configurazione -->
+    <aside class="configurator-panel">
+        <h2 class="text-2xl font-bold text-blue-800 mb-6">Configuratore Sito</h2>
+        <div class="space-y-6">
+            <!-- Colori -->
+            <div>
+                <h3 class="text-lg font-semibold mb-2">Colori</h3>
+                <div class="flex items-center space-x-2 mb-2">
+                    <label for="primary-color" class="text-gray-600">Primario:</label>
+                    <input type="color" id="primary-color" value="#2563eb" class="w-1/2">
+                </div>
+                <div class="flex items-center space-x-2">
+                    <label for="secondary-color" class="text-gray-600">Secondario:</label>
+                    <input type="color" id="secondary-color" value="#1e40af" class="w-1/2">
+                </div>
+            </div>
+            <!-- Testo Hero Section -->
+            <div>
+                <h3 class="text-lg font-semibold mb-2">Hero Section</h3>
+                <label for="hero-title" class="block text-gray-600 mb-1">Titolo:</label>
+                <input type="text" id="hero-title" value="Trasforma il Tuo Spazio con Stile Unico" class="w-full border rounded-lg px-2 py-1 mb-2">
+                <label for="hero-subtitle" class="block text-gray-600 mb-1">Sottotitolo:</label>
+                <textarea id="hero-subtitle" class="w-full border rounded-lg px-2 py-1 h-20">Pannelli pantografati di alta qualità, design su misura per la tua casa o ufficio.</textarea>
+            </div>
+            <!-- Immagini Prodotto -->
+            <div>
+                <h3 class="text-lg font-semibold mb-2">Immagini Prodotti</h3>
+                <label for="product1-image" class="block text-gray-600 mb-1">Immagine Prodotto 1:</label>
+                <input type="text" id="product1-image" value="https://placehold.co/600x400/000000/FFFFFF?text=Pannello+1" class="w-full border rounded-lg px-2 py-1 mb-2">
+                <label for="product2-image" class="block text-gray-600 mb-1">Immagine Prodotto 2:</label>
+                <input type="text" id="product2-image" value="https://placehold.co/600x400/000000/FFFFFF?text=Pannello+2" class="w-full border rounded-lg px-2 py-1 mb-2">
+                <label for="product3-image" class="block text-gray-600 mb-1">Immagine Prodotto 3:</label>
+                <input type="text" id="product3-image" value="https://placehold.co/600x400/000000/FFFFFF?text=Pannello+3" class="w-full border rounded-lg px-2 py-1 mb-2">
+                <label for="product4-image" class="block text-gray-600 mb-1">Immagine Prodotto 4:</label>
+                <input type="text" id="product4-image" value="https://placehold.co/600x400/000000/FFFFFF?text=Pannello+4" class="w-full border rounded-lg px-2 py-1">
+            </div>
+            <!-- Contenuti Prodotto -->
+            <div>
+                <h3 class="text-lg font-semibold mb-2">Contenuti Prodotti</h3>
+                <label for="product1-name" class="block text-gray-600 mb-1">Nome Prodotto 1:</label>
+                <input type="text" id="product1-name" value="Modello 'Onda'" class="w-full border rounded-lg px-2 py-1 mb-2">
+                <label for="product1-price" class="block text-gray-600 mb-1">Prezzo Prodotto 1:</label>
+                <input type="text" id="product1-price" value="€ 120" class="w-full border rounded-lg px-2 py-1 mb-2">
+                <!-- Puoi aggiungere qui altri campi per gli altri prodotti -->
+            </div>
+        </div>
+    </aside>
+
+    <!-- Contenuto del sito web principale -->
+    <main class="content-area">
+
+        <!-- Header -->
+        <header class="bg-white shadow-sm sticky top-0 z-50">
+            <nav class="container mx-auto px-4 py-4 flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <!-- Logo IG FERRO -->
+                    <svg xmlns="http://www.w3.org/2000/svg" id="logo-icon" class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-9v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                    </svg>
+                    <a href="#" class="text-2xl font-bold text-blue-800" id="brand-name">IG FERRO</a>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="#prodotti" class="text-gray-600 hover:text-blue-600 transition duration-300">Prodotti</a>
+                    <a href="#chi-siamo" class="text-gray-600 hover:text-blue-600 transition duration-300">Chi Siamo</a>
+                    <a href="#contatti" class="text-gray-600 hover:text-blue-600 transition duration-300">Contatti</a>
+                    <button id="cart-button" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300 transform hover:scale-105 shadow-md">
+                        Acquista Ora (<span id="cart-count">0</span>)
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="py-20 px-4" id="hero-section">
+            <div class="container mx-auto text-center">
+                <h1 class="text-4xl md:text-5xl font-extrabold mb-4 leading-tight" id="hero-title-display">Trasforma il Tuo Spazio con Stile Unico</h1>
+                <p class="text-xl md:text-2xl mb-8" id="hero-subtitle-display">Pannelli pantografati di alta qualità, design su misura per la tua casa o ufficio.</p>
+                <a href="#prodotti" class="bg-white text-blue-600 font-bold px-8 py-4 rounded-full inline-block hover:bg-gray-100 transition duration-300 transform hover:scale-105 shadow-lg" id="hero-button">
+                    Esplora i Prodotti
+                </a>
+            </div>
+        </section>
+
+        <!-- Prodotti Section -->
+        <section id="prodotti" class="py-20 px-4">
+            <div class="container mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12">I Nostri Pannelli</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                    <!-- Product Card 1 -->
+                    <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                        <img src="https://placehold.co/600x400/000000/FFFFFF?text=Pannello+1" alt="Pannello pantografato modello Onda" class="w-full h-48 object-cover" id="product1-img">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2" id="product1-name-display">Modello "Onda"</h3>
+                            <p class="text-gray-600 mb-4">Design moderno con linee sinuose, perfetto per un tocco di movimento.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-blue-600 text-2xl font-bold" id="product1-price-display">€ 120</span>
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300 add-to-cart-btn">
+                                    Aggiungi al Carrello
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product Card 2 -->
+                    <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                        <img src="https://placehold.co/600x400/000000/FFFFFF?text=Pannello+2" alt="Pannello pantografato modello Geometria" class="w-full h-48 object-cover" id="product2-img">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2" id="product2-name-display">Modello "Geometria"</h3>
+                            <p class="text-gray-600 mb-4">Motivi geometrici complessi che creano un effetto visivo unico.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-blue-600 text-2xl font-bold" id="product2-price-display">€ 150</span>
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300 add-to-cart-btn">
+                                    Aggiungi al Carrello
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product Card 3 -->
+                    <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                        <img src="https://placehold.co/600x400/000000/FFFFFF?text=Pannello+3" alt="Pannello pantografato modello Classico" class="w-full h-48 object-cover" id="product3-img">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2" id="product3-name-display">Modello "Classico"</h3>
+                            <p class="text-gray-600 mb-4">Eleganza senza tempo con intagli tradizionali e raffinati.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-blue-600 text-2xl font-bold" id="product3-price-display">€ 110</span>
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300 add-to-cart-btn">
+                                    Aggiungi al Carrello
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product Card 4 -->
+                    <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                        <img src="https://placehold.co/600x400/000000/FFFFFF?text=Pannello+4" alt="Pannello pantografato personalizzabile" class="w-full h-48 object-cover" id="product4-img">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2" id="product4-name-display">Pannello "Custom"</h3>
+                            <p class="text-gray-600 mb-4">Crea il tuo design unico. Invia il tuo progetto per un preventivo.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-blue-600 text-2xl font-bold">Preventivo</span>
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300 add-to-cart-btn">
+                                    Richiedi
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Detail Section (inizialmente nascosta) -->
+        <section id="product-detail-page" class="py-20 px-4 hidden">
+            <div class="container mx-auto">
+                <button id="back-button" class="flex items-center text-gray-600 hover:text-blue-600 transition duration-300 mb-8">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                    </svg>
+                    Torna indietro
+                </button>
+                <div class="flex flex-col lg:flex-row gap-12">
+                    <!-- Immagine Prodotto -->
+                    <div class="lg:w-1/2 rounded-xl overflow-hidden shadow-lg">
+                        <img src="https://placehold.co/800x600/000000/FFFFFF?text=Pannello+Modello+Onda" alt="Pannello Modello Onda" class="w-full h-full object-cover">
+                    </div>
+                    <!-- Dettagli Prodotto -->
+                    <div class="lg:w-1/2 p-6 bg-white rounded-xl shadow-lg">
+                        <h2 class="text-4xl font-bold mb-4" data-name="Modello 'Onda'">Pannello Modello "Onda"</h2>
+                        <p class="text-gray-600 text-lg mb-6">
+                            Un design moderno e fluido che aggiunge un tocco di movimento e dinamismo a qualsiasi ambiente. Realizzato con materiali di alta qualità e una lavorazione di precisione.
+                        </p>
+                        <div class="text-4xl font-bold text-blue-600 mb-6" data-price="120">€ 120</div>
+                        
+                        <div class="mb-6">
+                            <label for="quantity" class="block text-gray-700 font-semibold mb-2">Quantità</label>
+                            <input type="number" id="quantity" value="1" min="1" class="w-24 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+
+                        <button id="add-to-cart-detail-btn" class="w-full bg-blue-600 text-white font-bold px-4 py-3 rounded-lg hover:bg-blue-700 transition duration-300 transform hover:scale-105">
+                            Aggiungi al Carrello
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chi Siamo Section -->
+        <section id="chi-siamo" class="bg-gray-100 py-20 px-4">
+            <div class="container mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-6">Artigianalità e Passione</h2>
+                <p class="text-lg md:text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
+                    Siamo un'azienda italiana specializzata nella produzione di pannelli pantografati di alta qualità. Uniamo **tradizione artigianale** e **tecnologia moderna** per creare soluzioni di design uniche per ogni ambiente. Ogni pannello è realizzato con cura e attenzione ai dettagli, garantendo un prodotto duraturo e di grande impatto visivo.
+                </p>
+            </div>
+        </section>
+
+        <!-- Contatti Section -->
+        <section id="contatti" class="py-20 px-4">
+            <div class="container mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-8">Contattaci</h2>
+                <div class="max-w-xl mx-auto bg-white p-8 rounded-xl shadow-lg">
+                    <form>
+                        <div class="mb-4">
+                            <label for="name" class="block text-gray-700 font-semibold mb-2">Nome</label>
+                            <input type="text" id="name" name="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div class="mb-4">
+                            <label for="email" class="block text-gray-700 font-semibold mb-2">Email</label>
+                            <input type="email" id="email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div class="mb-4">
+                            <label for="message" class="block text-gray-700 font-semibold mb-2">Messaggio</label>
+                            <textarea id="message" name="message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 text-white font-bold px-4 py-3 rounded-lg hover:bg-blue-700 transition duration-300 transform hover:scale-105">
+                            Invia Messaggio
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-gray-800 text-white py-8 px-4">
+            <div class="container mx-auto text-center text-sm">
+                <p>&copy; 2024 IG FERRO. Tutti i diritti riservati.</p>
+            </div>
+        </footer>
+
+        <!-- Cart Modal (initially hidden) -->
+        <div id="cart-modal" class="cart-modal fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
+            <div class="relative top-20 mx-auto p-5 border w-full max-w-xl shadow-lg rounded-md bg-white">
+                <div class="mt-3 text-center">
+                    <h3 class="text-lg leading-6 font-medium text-gray-900">Il Tuo Carrello</h3>
+                    <div class="mt-2 py-3">
+                        <ul id="cart-items" class="divide-y divide-gray-200">
+                            <!-- Cart items will be dynamically added here -->
+                        </ul>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-gray-200 text-right">
+                        <p class="text-xl font-bold text-gray-900">Totale: € <span id="cart-total">0.00</span></p>
+                    </div>
+                    <!-- Payment methods and fields -->
+                    <div class="mt-6 text-left">
+                        <h4 class="text-lg font-semibold mb-3">Metodo di Pagamento</h4>
+                        <div class="flex items-center space-x-4 mb-4">
+                            <label class="flex items-center">
+                                <input type="radio" name="payment-method" value="credit-card" class="text-blue-600 focus:ring-blue-500" checked>
+                                <span class="ml-2 text-gray-700">Carta di Credito</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="payment-method" value="bank-transfer" class="text-blue-600 focus:ring-blue-500">
+                                <span class="ml-2 text-gray-700">Bonifico Bancario</span>
+                            </label>
+                        </div>
+
+                        <!-- Credit Card Form (conditionally shown) -->
+                        <div id="credit-card-form" class="space-y-4">
+                            <div>
+                                <label for="card-name" class="block text-sm font-medium text-gray-700">Nome sulla carta</label>
+                                <input type="text" id="card-name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
+                            </div>
+                            <div>
+                                <label for="card-number" class="block text-sm font-medium text-gray-700">Numero carta</label>
+                                <input type="text" id="card-number" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
+                            </div>
+                            <div class="flex space-x-4">
+                                <div class="flex-1">
+                                    <label for="card-expiry" class="block text-sm font-medium text-gray-700">Data scadenza (MM/AA)</label>
+                                    <input type="text" id="card-expiry" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
+                                </div>
+                                <div class="flex-1">
+                                    <label for="card-cvv" class="block text-sm font-medium text-gray-700">CVV</label>
+                                    <input type="text" id="card-cvv" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bank Transfer Info (conditionally shown) -->
+                        <div id="bank-transfer-info" class="p-4 bg-gray-100 rounded-md text-gray-700 hidden">
+                            <p>Procedi con il bonifico bancario dopo aver confermato l'ordine.</p>
+                            <p class="mt-2 font-mono text-sm">
+                                IBAN: IT99A0000000000000000000000<br>
+                                Intestato a: IG FERRO S.r.l.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <button id="checkout-button" class="w-full px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            Procedi all'acquisto
+                        </button>
+                        <button id="close-cart-button" class="w-full mt-2 px-4 py-2 text-gray-600 rounded-md hover:bg-gray-200 focus:outline-none">
+                            Chiudi
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Message Modal (inizialmente nascosto) -->
+        <div id="message-modal" class="message-modal fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
+            <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+                <div class="mt-3 text-center">
+                    <h3 id="message-modal-title" class="text-lg leading-6 font-medium text-gray-900"></h3>
+                    <div class="mt-2 py-3">
+                        <p id="message-modal-content" class="text-sm text-gray-500"></p>
+                    </div>
+                    <div class="mt-4">
+                        <button id="close-message-button" class="w-full px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            Ok
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Script JavaScript per le interazioni -->
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                // --- Elementi UI ---
+                const cartButton = document.getElementById('cart-button');
+                const cartModal = document.getElementById('cart-modal');
+                const closeCartButton = document.getElementById('close-cart-button');
+                const cartCountSpan = document.getElementById('cart-count');
+                const cartItemsList = document.getElementById('cart-items');
+                const cartTotalSpan = document.getElementById('cart-total');
+                const addToCartBtns = document.querySelectorAll('.add-to-cart-btn');
+                const addToCartDetailBtn = document.getElementById('add-to-cart-detail-btn');
+                const checkoutButton = document.getElementById('checkout-button');
+                
+                // Elementi per il pagamento
+                const paymentMethods = document.querySelectorAll('input[name="payment-method"]');
+                const creditCardForm = document.getElementById('credit-card-form');
+                const bankTransferInfo = document.getElementById('bank-transfer-info');
+
+                // Elementi per il modale dei messaggi
+                const messageModal = document.getElementById('message-modal');
+                const messageModalTitle = document.getElementById('message-modal-title');
+                const messageModalContent = document.getElementById('message-modal-content');
+                const closeMessageButton = document.getElementById('close-message-button');
+                
+                let cart = [];
+
+                // --- Funzioni del Carrello ---
+
+                /**
+                 * Mostra un modale personalizzato con un messaggio.
+                 * @param {string} title - Il titolo del messaggio.
+                 * @param {string} content - Il contenuto del messaggio.
+                 */
+                function showMessageModal(title, content) {
+                    messageModalTitle.textContent = title;
+                    messageModalContent.textContent = content;
+                    messageModal.style.display = 'block';
+                }
+
+                /**
+                 * Aggiorna la visualizzazione del carrello e il totale.
+                 */
+                function updateCartDisplay() {
+                    cartItemsList.innerHTML = '';
+                    let total = 0;
+
+                    if (cart.length === 0) {
+                        cartItemsList.innerHTML = '<li class="text-center text-gray-500">Il carrello è vuoto.</li>';
+                    } else {
+                        cart.forEach((item, index) => {
+                            const li = document.createElement('li');
+                            li.className = 'py-2 flex justify-between items-center';
+                            li.innerHTML = `
+                                <span class="text-gray-700">${item.name} x${item.quantity}</span>
+                                <span class="text-gray-900 font-semibold">€ ${(item.price * item.quantity).toFixed(2)}</span>
+                                <button data-index="${index}" class="remove-from-cart-btn text-red-500 hover:text-red-700 transition duration-300 ml-4">
+                                    Rimuovi
+                                </button>
+                            `;
+                            cartItemsList.appendChild(li);
+                            total += item.price * item.quantity;
+                        });
+                    }
+
+                    cartTotalSpan.textContent = total.toFixed(2);
+                    cartCountSpan.textContent = cart.length;
+                }
+
+                /**
+                 * Aggiunge un prodotto al carrello.
+                 * @param {string} name - Nome del prodotto.
+                 * @param {number} price - Prezzo del prodotto.
+                 * @param {number} [quantity=1] - Quantità del prodotto.
+                 */
+                function addToCart(name, price, quantity = 1) {
+                    const existingItem = cart.find(item => item.name === name);
+                    
+                    if (existingItem) {
+                        existingItem.quantity += quantity;
+                    } else {
+                        cart.push({ name, price, quantity });
+                    }
+                    updateCartDisplay();
+                }
+
+                // --- Event Listeners ---
+
+                // Ascoltatori per i pulsanti Aggiungi al Carrello nella galleria
+                addToCartBtns.forEach(button => {
+                    button.addEventListener('click', (event) => {
+                        const productCard = event.target.closest('.product-card');
+                        const productName = productCard.querySelector('[data-name]').dataset.name;
+                        const productPrice = parseFloat(productCard.querySelector('[data-price]').dataset.price);
+
+                        if (productPrice > 0) {
+                            addToCart(productName, productPrice);
+                            showMessageModal("Aggiunto al carrello!", `${productName} è stato aggiunto al carrello.`);
+                        } else {
+                            showMessageModal("Richiesta di Preventivo", "La tua richiesta di preventivo è stata inviata con successo!");
+                        }
+                    });
+                });
+
+                // Listener per il pulsante Aggiungi al Carrello nella pagina di dettaglio
+                if (addToCartDetailBtn) {
+                    addToCartDetailBtn.addEventListener('click', () => {
+                        const productName = document.querySelector('#product-detail-page [data-name]').dataset.name;
+                        const productPrice = parseFloat(document.querySelector('#product-detail-page [data-price]').dataset.price);
+                        const quantity = parseInt(document.getElementById('quantity').value, 10);
+                        
+                        if (productPrice > 0 && quantity > 0) {
+                            addToCart(productName, productPrice, quantity);
+                            showProductGallery();
+                            cartModal.style.display = 'block';
+                            showMessageModal("Aggiunto al carrello!", `${productName} è stato aggiunto al carrello.`);
+                        }
+                    });
+                }
+
+                // Listener per i pulsanti "Rimuovi"
+                cartItemsList.addEventListener('click', (event) => {
+                    if (event.target.classList.contains('remove-from-cart-btn')) {
+                        const index = parseInt(event.target.dataset.index, 10);
+                        cart.splice(index, 1);
+                        updateCartDisplay();
+                    }
+                });
+
+                // Apri e chiudi i modali
+                cartButton.addEventListener('click', () => {
+                    cartModal.style.display = 'block';
+                });
+
+                closeCartButton.addEventListener('click', () => {
+                    cartModal.style.display = 'none';
+                });
+
+                closeMessageButton.addEventListener('click', () => {
+                    messageModal.style.display = 'none';
+                });
+
+                // Chiudi il modale cliccando fuori
+                window.addEventListener('click', (event) => {
+                    if (event.target === cartModal) {
+                        cartModal.style.display = 'none';
+                    }
+                    if (event.target === messageModal) {
+                        messageModal.style.display = 'none';
+                    }
+                });
+                
+                // --- Logica Pagamento ---
+                paymentMethods.forEach(radio => {
+                    radio.addEventListener('change', () => {
+                        if (radio.value === 'credit-card') {
+                            creditCardForm.classList.remove('hidden');
+                            bankTransferInfo.classList.add('hidden');
+                        } else {
+                            creditCardForm.classList.add('hidden');
+                            bankTransferInfo.classList.remove('hidden');
+                        }
+                    });
+                });
+
+                checkoutButton.addEventListener('click', () => {
+                    if (cart.length === 0) {
+                        showMessageModal("Errore", "Il carrello è vuoto. Aggiungi prima dei prodotti.");
+                        return;
+                    }
+
+                    const selectedMethod = document.querySelector('input[name="payment-method"]:checked').value;
+                    if (selectedMethod === 'credit-card') {
+                        // Simulazione di una validazione
+                        const cardNumber = document.getElementById('card-number').value;
+                        const cardExpiry = document.getElementById('card-expiry').value;
+                        const cardCvv = document.getElementById('card-cvv').value;
+
+                        if (cardNumber.length < 16 || cardExpiry === '' || cardCvv === '') {
+                            showMessageModal("Errore Pagamento", "Per favore, compila tutti i campi della carta di credito.");
+                            return;
+                        }
+                        
+                        // Simulazione di un pagamento andato a buon fine
+                        showMessageModal("Pagamento Riuscito!", `Grazie per il tuo acquisto di €${cartTotalSpan.textContent}. Riceverai una conferma via email.`);
+                    } else if (selectedMethod === 'bank-transfer') {
+                        showMessageModal("Ordine Confermato!", `Il tuo ordine è stato confermato. Procedi al bonifico di €${cartTotalSpan.textContent} sul nostro IBAN. I dettagli sono stati inviati via email.`);
+                    }
+                    
+                    // Pulisci il carrello dopo il checkout
+                    cart = [];
+                    updateCartDisplay();
+                    cartModal.style.display = 'none';
+                });
+
+                // --- Logica Pagine (pre-esistente) ---
+                const prodottiSection = document.getElementById('prodotti');
+                const productDetailPage = document.getElementById('product-detail-page');
+                const detailsButton1 = document.getElementById('details-button-1');
+                const backButton = document.getElementById('back-button');
+
+                // Funzione per mostrare la pagina di dettaglio
+                function showProductDetail() {
+                    prodottiSection.classList.add('hidden');
+                    productDetailPage.classList.remove('hidden');
+                }
+
+                // Funzione per tornare alla galleria
+                function showProductGallery() {
+                    productDetailPage.classList.add('hidden');
+                    prodottiSection.classList.remove('hidden');
+                }
+
+                // Listener per il pulsante Dettagli del primo prodotto
+                if (detailsButton1) {
+                    detailsButton1.addEventListener('click', showProductDetail);
+                }
+
+                // Listener per il pulsante Torna Indietro
+                if (backButton) {
+                    backButton.addEventListener('click', showProductGallery);
+                }
+
+                // Logica per il pannello di configurazione del sito
+                const primaryColorInput = document.getElementById('primary-color');
+                const secondaryColorInput = document.getElementById('secondary-color');
+                const heroTitleInput = document.getElementById('hero-title');
+                const heroSubtitleInput = document.getElementById('hero-subtitle');
+                const heroSection = document.getElementById('hero-section');
+                const heroTitleDisplay = document.getElementById('hero-title-display');
+                const heroSubtitleDisplay = document.getElementById('hero-subtitle-display');
+                const heroButton = document.getElementById('hero-button');
+                const logoIcon = document.getElementById('logo-icon');
+                const brandName = document.getElementById('brand-name');
+                const cartButtonPrimary = document.getElementById('cart-button');
+                
+                // Funzione per aggiornare il colore primario
+                function updatePrimaryColor() {
+                    const color = primaryColorInput.value;
+                    const styleTag = document.createElement('style');
+                    styleTag.innerHTML = `
+                        .bg-blue-600 { background-color: ${color}; }
+                        .text-blue-600 { color: ${color}; }
+                        .hover\\:bg-blue-700:hover { background-color: ${color}; opacity: 0.8; }
+                        .focus\\:ring-blue-500:focus { --tw-ring-color: ${color}; }
+                    `;
+                    document.head.appendChild(styleTag);
+                }
+
+                // Funzione per aggiornare il colore secondario
+                function updateSecondaryColor() {
+                    const color = secondaryColorInput.value;
+                    const styleTag = document.createElement('style');
+                    styleTag.innerHTML = `
+                        .text-blue-800 { color: ${color}; }
+                    `;
+                    document.head.appendChild(styleTag);
+                }
+
+                // Listener per i campi del pannello di configurazione
+                primaryColorInput.addEventListener('input', updatePrimaryColor);
+                secondaryColorInput.addEventListener('input', updateSecondaryColor);
+                heroTitleInput.addEventListener('input', (e) => {
+                    heroTitleDisplay.textContent = e.target.value;
+                });
+                heroSubtitleInput.addEventListener('input', (e) => {
+                    heroSubtitleDisplay.textContent = e.target.value;
+                });
+                
+                // Aggiungere qui altri listener per le immagini e i contenuti dei prodotti
+                const productImages = [
+                    document.getElementById('product1-image'),
+                    document.getElementById('product2-image'),
+                    document.getElementById('product3-image'),
+                    document.getElementById('product4-image')
+                ];
+                const productImgDisplays = [
+                    document.getElementById('product1-img'),
+                    document.getElementById('product2-img'),
+                    document.getElementById('product3-img'),
+                    document.getElementById('product4-img')
+                ];
+                
+                productImages.forEach((input, index) => {
+                    input.addEventListener('input', (e) => {
+                        productImgDisplays[index].src = e.target.value;
+                    });
+                });
+
+                const productNames = [
+                    document.getElementById('product1-name'),
+                    document.getElementById('product2-name')
+                ];
+                const productNameDisplays = [
+                    document.getElementById('product1-name-display'),
+                    document.getElementById('product2-name-display')
+                ];
+                
+                productNames.forEach((input, index) => {
+                    input.addEventListener('input', (e) => {
+                        productNameDisplays[index].textContent = e.target.value;
+                    });
+                });
+
+                const productPrices = [
+                    document.getElementById('product1-price'),
+                ];
+                const productPriceDisplays = [
+                    document.getElementById('product1-price-display'),
+                ];
+                
+                productPrices.forEach((input, index) => {
+                    input.addEventListener('input', (e) => {
+                        productPriceDisplays[index].textContent = e.target.value;
+                    });
+                });
+                
+            });
+        </script>
+    </main>
+</body>
+</html>
+npm run build
+
